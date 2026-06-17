@@ -1,0 +1,98 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String
+  slug     String    @unique
+  rankings Ranking[]
+
+  @@map("categories")
+}
+
+model Ranking {
+  id          Int            @id @default(autoincrement())
+  title       String
+  slug        String         @unique
+  description String         @db.Text
+  categoryId  Int            @map("category_id")
+  category    Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt   DateTime       @default(now()) @map("created_at")
+  views       Int            @default(0)
+  isPopular   Boolean        @default(false) @map("is_popular")
+  entries     RankingEntry[]
+  favorites   Favorite[]
+
+  @@map("rankings")
+}
+
+model Entity {
+  id             Int            @id @default(autoincrement())
+  name           String
+  slug           String         @unique
+  type           String         // "pais", "ciudad", "universidad"
+  description    String?        @db.Text
+  rankingEntries RankingEntry[]
+
+  @@map("entities")
+}
+
+model RankingEntry {
+  id         Int      @id @default(autoincrement())
+  rankingId  Int      @map("ranking_id")
+  ranking    Ranking  @relation(fields: [rankingId], references: [id], onDelete: Cascade)
+  entityName String   @map("entity_name")
+  score      Float
+  position   Int
+  variation  Int      @default(0)
+  entityId   Int?     @map("entity_id")
+  entity     Entity?  @relation(fields: [entityId], references: [id], onDelete: SetNull)
+  voteCount  Int      @default(0) @map("vote_count")
+  votes      Vote[]
+
+  @@map("ranking_entries")
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  password  String
+  name      String
+  avatarUrl String?    @map("avatar_url")
+  role      String     @default("User")
+  favorites Favorite[]
+  votes     Vote[]
+
+  @@map("users")
+}
+
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rankingId Int      @map("ranking_id")
+  ranking   Ranking  @relation(fields: [rankingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, rankingId])
+  @@map("favorites")
+}
+
+model Vote {
+  id             Int          @id @default(autoincrement())
+  userId         Int          @map("user_id")
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rankingEntryId Int          @map("ranking_entry_id")
+  rankingEntry   RankingEntry @relation(fields: [rankingEntryId], references: [id], onDelete: Cascade)
+  value          Int          // 1 para upvote, -1 para downvote
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@unique([userId, rankingEntryId])
+  @@map("votes")
+}

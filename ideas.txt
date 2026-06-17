@@ -1,0 +1,111 @@
+===============================================================================
+                       IDEAS DE EXPANSION - AUTORANK MVP
+                       (Propuestas de bajo coste / Presupuesto 0 €)
+===============================================================================
+
+Este documento recopila ideas de ampliacion y mejora para el MVP de AutoRank,
+optimizadas para ejecutarse sin incurrir en costes de servidores o APIs de pago:
+
+-------------------------------------------------------------------------------
+1. CALCULADORA DE CALIDAD DE VIDA PERSONALIZADA
+-------------------------------------------------------------------------------
+* Descripcion: Una herramienta interactiva donde el usuario puede ponderar sus
+  propias prioridades mediante barras deslizantes (Sliders de 0% a 100%).
+* Factores: Seguridad, Salario Medio, Calidad del Aire, Transporte, Sanidad.
+* Logica (0 €): Un componente de React calcula en tiempo real un score ponderado
+  para cada entidad basado en los datos almacenados en Prisma y los ordena. No
+  requiere servicios en la nube ni procesamiento costoso.
+
+-------------------------------------------------------------------------------
+2. GRAFICOS HISTORICOS CON RECHARTS
+-------------------------------------------------------------------------------
+* Descripcion: Incorporar graficos interactivos de lineas y barras en el perfil
+  de cada pais/ciudad/universidad para ver su evolucion.
+* Implementacion (0 €): Instalar `recharts` (libreria JS gratuita) y conectar
+  el historico de puestos generado en base a las variaciones del seed o crear
+  una tabla de historico simple en Prisma.
+
+-------------------------------------------------------------------------------
+3. MONETIZACION CON ENLACES DE AFILIACION CONTEXTUALES
+-------------------------------------------------------------------------------
+* Descripcion: Monetizar el trafico organico sin coste de integracion.
+* Ejemplos de uso:
+  - En Rankings de Universidades: Colocar enlaces de afiliado a cursos de ingles,
+    plataformas de becas o residencias estudiantiles.
+  - En Rankings de Ciudades Caras/Baratas: Enlaces a metabuscadores de vuelos,
+    alquiler de vehiculos o seguros de viaje internacionales (ej: IATI, Civitatis).
+  - En Paginas de Paises: Enlaces a servicios de visados o asesores de relocation.
+
+-------------------------------------------------------------------------------
+4. SISTEMA DE UPVOTES / CROWDSOURCING (VOTACION POPULAR)
+-------------------------------------------------------------------------------
+* Descripcion: Permitir a los usuarios registrados votar de forma positiva o
+  negativa a sus entidades favoritas.
+* Implementacion (0 €): Anadir un boton de flecha arriba/abajo en las filas de
+  los rankings. Se almacena en la tabla de Prisma y se crea una categoria
+  llamada "Rankings de la Comunidad" ordenados exclusivamente por opinion popular.
+
+-------------------------------------------------------------------------------
+5. EXTRACCION DE DATOS AUTOMATICA (WEB SCRAPING GRATUITO)
+-------------------------------------------------------------------------------
+* Descripcion: Para evitar el uso de IA de pago o la introduccion manual,
+  escribir scripts programados en Node.js que extraigan datos de fuentes publicas.
+* Tecnologias (0 €): Usar librerias gratuitas como `cheerio` o `axios` para
+  obtener tablas directamente de Wikipedia o portales estadisticos publicos
+  y actualizarlas mediante un script de mantenimiento.
+
+-------------------------------------------------------------------------------
+6. COMPARADOR AVANZADO MULTI-ENTIDAD
+-------------------------------------------------------------------------------
+* Descripcion: Ampliar el comparador actual para admitir hasta 4 entidades a
+  la vez (ej: Madrid vs Barcelona vs Paris vs Londres).
+* Adiciones: 
+  - Graficos de barras comparativos de puntuaciones.
+  - Generacion de un enlace unico para compartir la comparativa con amigos
+    (ej: `/comparar?slugs=madrid,barcelona,paris`).
+  - Exportacion directa de la tabla comparativa a un archivo CSV.
+
+-------------------------------------------------------------------------------
+7. ALERTAS DE CAMBIO DE RANGO
+-------------------------------------------------------------------------------
+* Descripcion: Permitir a los usuarios logueados marcar un pais/ciudad como
+  "Seguido" y recibir un aviso (campana en el navbar) cuando ese elemento
+  suba o baje en algun ranking global tras las actualizaciones.
+
+-------------------------------------------------------------------------------
+8. SIMULADOR DE ENFRENTAMIENTOS (BATTLE ARENA)
+-------------------------------------------------------------------------------
+* Descripcion: Una herramienta interactiva de gamificación donde los usuarios
+  eligen dos entidades (ej: España vs Japón) y el sistema simula un "combate"
+  comparando 5 asaltos métricos (Seguridad, Salud, Economía, Clima y Educación).
+* Adiciones (0 €): Animaciones dinámicas en CSS simulando barras de salud,
+  un resumen visual de cuál entidad es ganadora en cada aspecto y un botón para
+  compartir el resultado.
+
+-------------------------------------------------------------------------------
+9. DESCARGA DE INFOGRAFÍAS PARA REDES SOCIALES (HTML2CANVAS)
+-------------------------------------------------------------------------------
+* Descripcion: Incrementar la viralidad de la plataforma permitiendo exportar
+  las clasificaciones o perfiles en imágenes de alta calidad (cromo/ficha).
+* Implementación (0 €): Utilizar la librería del cliente `html2canvas` para
+  convertir un div de React pre-diseñado y moderno en un archivo PNG descargable
+  para compartir en redes sociales (Instagram, Twitter, LinkedIn).
+
+-------------------------------------------------------------------------------
+10. CENTRO DE TENDENCIAS Y TOP GAINERS (DASHBOARD ANALÍTICO)
+-------------------------------------------------------------------------------
+* Descripcion: Un panel visual en el inicio para analizar qué está de moda.
+* Elementos (0 €):
+  - Listar las entidades que más han subido en los rankings en la última semana.
+  - Rankings más visitados ordenados por las visualizaciones acumuladas.
+  - Entidades con mayor cantidad de votos populares en las últimas 24 horas.
+
+-------------------------------------------------------------------------------
+11. MAPA INTERACTIVO SVG MUNDIAL EN TIEMPO REAL
+-------------------------------------------------------------------------------
+* Descripcion: Sustituir el inicio tradicional por un mapa coroplético donde
+  los países cambian de tonalidad (gradiente) según el ranking seleccionado.
+* Implementación (0 €): Cargar un mapa SVG mundial en React (sin APIs pesadas
+  como Google Maps o Mapbox) e iluminar cada país en base a su score y mostrar
+  un tooltip flotante al pasar el cursor.
+
